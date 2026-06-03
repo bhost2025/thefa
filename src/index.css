@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Lato', sans-serif;
+    @apply bg-cream text-charcoal;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .hero-title {
+    @apply text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-5xl font-serif font-bold text-center mb-8;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-charcoal text-cream font-serif uppercase tracking-widest text-sm hover:bg-gold hover:text-charcoal transition-all duration-300 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-charcoal text-charcoal font-serif uppercase tracking-widest text-sm hover:bg-charcoal hover:text-cream transition-all duration-300 cursor-pointer;
+  }
+
+  .art-card {
+    @apply relative overflow-hidden border border-gray-200 transition-shadow duration-300;
+  }
+
+  .art-card:hover {
+    @apply shadow-lg;
+  }
+
+  .art-card-image {
+    @apply w-full h-full object-cover transition-transform duration-500;
+  }
+
+  .art-card:hover .art-card-image {
+    @apply scale-105;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a876;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b0956b;
+}
+
+/* Image optimization */
+img {
+  @apply max-w-full h-auto;
+}

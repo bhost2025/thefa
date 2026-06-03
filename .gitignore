@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+.vscode/
+.idea/
+.playwright-mcp/
+*.csv
+import-products.js
+import-products-v2.js
+debug-csv.js
+add-room-column.js
+server.log
+vite.log
