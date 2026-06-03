@@ -19,6 +19,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'tu-clave-super-secreta-cambiar-en-
 app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'dist'))); // Servir frontend
 
 // Configurar multer para subida de imágenes
 const storage = multer.diskStorage({
@@ -540,6 +541,11 @@ app.get('/api/admin/newsletter', authMiddleware, async (req, res) => {
     console.error('Error en GET /api/admin/newsletter:', error);
     res.status(500).json({ error: 'Error al obtener suscriptores' });
   }
+});
+
+// SPA Fallback - cualquier ruta no-API va a index.html (para React Router)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
 // Manejo de errores general
